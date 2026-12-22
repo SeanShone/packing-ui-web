@@ -10,8 +10,8 @@ def render_operations(batch, plate_idx, plate_parts):
         "排版算法",
         ["vch_ri", "vch_sp"],
         format_func=lambda x: {
-            "vch_ri": "VCH-RI（分层+替换+加塞）",
-            "vch_sp": "VCH-SP（空间集填充）",
+            "vch_ri": "VCH-RI",
+            "vch_sp": "VCH-SP",
         }[x],
         key="op_algo",
     )
