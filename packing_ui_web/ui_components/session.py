@@ -38,3 +38,21 @@ def has_overlap(parts) -> bool:
             ):
                 return True
     return False
+
+def plate_utilization(parts, plate_w, plate_h):
+    if plate_w <= 0 or plate_h <= 0:
+        return 0.0
+    used = sum(p.pack_w() * p.pack_h() for p in parts)
+    return used / (plate_w * plate_h) * 100
+
+
+def batch_utilization(batch):
+    if not batch.plates or batch.plate_w <= 0 or batch.plate_h <= 0:
+        return 0.0
+    total_used = sum(
+        p.pack_w() * p.pack_h()
+        for plate in batch.plates
+        for p in plate
+    )
+    total_area = batch.plate_count * batch.plate_w * batch.plate_h
+    return total_used / total_area * 100 if total_area > 0 else 0.0
